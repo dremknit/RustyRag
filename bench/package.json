@@ -1,0 +1,15 @@
+{
+    "name": "rusty-rag-bench",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "bench": "node bench.mjs",
+        "bench:10k": "N=10000 DATA=data/wiki_20k_768d.f32 node bench.mjs",
+        "bench:20k": "N=20000 DATA=data/wiki_20k_768d.f32 node bench.mjs"
+    },
+    "optionalDependencies": {
+        "edgevec": "0.9.0",
+        "voy-search": "^0.6.3"
+    }
+}
