@@ -1,2 +1,33 @@
+# Rust / wasm-pack build output
 /target
-data.*
+/pkg
+/pkg-node
+
+# npm package build output (README.md and LICENSE are copied from the root at build time)
+node_modules/
+js/dist
+js/src/wasm
+js/README.md
+js/LICENSE
+*.tgz
+
+# Benchmark data (fetch with bench/fetch_embeddings.py) and run logs
+bench/data/
+bench/logs/run
+bench/logs/size
+
+# Docs: only the implementation write-up is tracked
+docs/*
+!docs/impl.md
+
+# Media sources and renders
+assets/
+
+# OS / editor / local
+.DS_Store
+*.bak
+.env
+.env.*
+.sys
+__pycache__/
+*.pyc
