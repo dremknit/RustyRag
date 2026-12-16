@@ -43,13 +43,13 @@ For large indexes, run the index in a worker to keep the UI thread free. See [`e
 
 20,000 real 768-D embeddings (Wikipedia, `embeddinggemma-300m`), 100 queries, Recall@10 against exact search. Each figure is the median of 3 runs on an Apple-silicon Mac (Node 23, single thread).
 
-| Engine | WASM (gzip) | Index RAM | Build | Load | p50 query | Recall@10 |
-|---|---|---|---|---|---|---|
-| **RustyRag** BQ+SQ8 | **32 KB** | 16.6 MB | **0.35 s** | **1.3 ms** | 0.29 ms | 98.9 % |
-| **RustyRag** PQ4+SQ8 + IVF | **32 KB** | 17.3 MB | 1.2 s | 1.7 ms | **0.20 ms** | 93.2 % |
-| **RustyRag** PQ4 (d=8) | **32 KB** | **1.0 MB** | 0.41 s | 0.1 ms | 0.12 ms | 57.5 % |
-| [EdgeVec](https://www.npmjs.com/package/edgevec) 0.9.0, HNSW + BQ | 223 KB | 58.6 MB | 36.0 s | — | 1.18 ms | 99.7 % |
-| [voy-search](https://www.npmjs.com/package/voy-search) 0.6.3, k-d tree | 73 KB | 58.6 MB | 5.1 s | 1,318 ms | 15.2 ms | **100 %** |
+| Engine | WASM (gzip) | Index RAM | Build | Load | p50 query | p95 query | Recall@10 |
+|---|---|---|---|---|---|---|---|
+| **RustyRag** BQ+SQ8 | **32 KB** | 16.6 MB | **0.35 s** | **1.3 ms** | 0.29 ms | 0.31 ms | 98.9 % |
+| **RustyRag** PQ4+SQ8 + IVF | **32 KB** | 17.3 MB | 1.2 s | 1.7 ms | **0.20 ms** | **0.22 ms** | 93.2 % |
+| **RustyRag** PQ4 (d=8) | **32 KB** | **1.0 MB** | 0.41 s | 0.1 ms | 0.12 ms | 0.12 ms | 57.5 % |
+| [EdgeVec](https://www.npmjs.com/package/edgevec) 0.9.0, HNSW + BQ | 223 KB | 58.6 MB | 36.0 s | — | 1.18 ms | 1.26 ms | 99.7 % |
+| [voy-search](https://www.npmjs.com/package/voy-search) 0.6.3, k-d tree | 73 KB | 58.6 MB | 5.1 s | 1,318 ms | 15.2 ms | 31.2 ms | **100 %** |
 
 At about the same recall, RustyRag answers queries 4× faster than EdgeVec, builds the index 100× faster and uses 3.5× less memory. Caveats: EdgeVec's npm build runs without SIMD, and Voy returns exact results. Absolute times depend on the machine; the ratios are the claim. Full method: [docs/impl.md §9](https://github.com/dremknit/RustyRag/blob/master/docs/impl.md#9-benchmarks).
 
