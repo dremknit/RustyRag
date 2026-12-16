@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Recipe: run the index in a Web Worker (the UI thread never blocks) and persist it in IndexedDB.
+     Serve the repo root after `cd js && npm run build`, open http://localhost:8000/examples/worker/,
+     and reload: the second load restores the snapshot instead of rebuilding. -->
+<meta charset="utf-8" />
+<title>RustyRag: worker + IndexedDB recipe</title>
+<pre id="out"></pre>
+<script type="module">
+  import { SearchClient } from "./client.js";
+
+  const out = document.getElementById("out");
+  const log = (s) => (out.textContent += s + "\n");
+
+  window.onunhandledrejection = (e) => log("ERROR: " + (e.reason?.message ?? e.reason));
+
+  const client = new SearchClient(new URL("./worker.js", import.meta.url));
+  const { source, size, ms } = await client.open("demo-index");
+  log(`index ${source} in ${ms.toFixed(0)} ms (${size} vectors)`);
+
+  // In a real app the query is the embedding of the user's text.
+  const query = new Float32Array(384).map(() => Math.random() - 0.5);
+  const t = performance.now();
+  const hits = await client.search(query, { k: 5 });
+  log(`search round-trip ${(performance.now() - t).toFixed(2)} ms: ${hits.map((h) => h.id).join(", ")}`);
+  log("OK");
+</script>
