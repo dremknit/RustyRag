@@ -273,6 +273,7 @@ function benchRustyRag({
     loadMs,
     p50: percentile(latencies, 0.5),
     p95: percentile(latencies, 0.95),
+    p99: percentile(latencies, 0.99),
     batchMs,
     recall: recallSum / queries.length,
   };
@@ -297,6 +298,7 @@ function benchRustyRagRuns(cfg) {
     "Load (ms)": med("loadMs").toFixed(2),
     "p50 (ms)": med("p50").toFixed(2),
     "p95 (ms)": med("p95").toFixed(2),
+    "p99 (ms)": med("p99").toFixed(2),
     "Batch (ms)": med("batchMs").toFixed(1),
     "Recall@10": (med("recall") * 100).toFixed(1) + "%",
   };
@@ -426,6 +428,7 @@ async function benchEdgeVec(dims, n, flat, queries, truth) {
       "Load (ms)": loadMs !== null ? loadMs.toFixed(2) : "-",
       "p50 (ms)": percentile(latencies, 0.5).toFixed(2),
       "p95 (ms)": percentile(latencies, 0.95).toFixed(2),
+      "p99 (ms)": percentile(latencies, 0.99).toFixed(2),
       "Batch (ms)": "-",
       "Recall@10": ((recallSum / queries.length) * 100).toFixed(1) + "%",
     };
@@ -520,6 +523,7 @@ async function benchVoy(dims, n, flat, queries, truth) {
     "Load (ms)": loadMs.toFixed(2),
     "p50 (ms)": percentile(latencies, 0.5).toFixed(2),
     "p95 (ms)": percentile(latencies, 0.95).toFixed(2),
+    "p99 (ms)": percentile(latencies, 0.99).toFixed(2),
     "Batch (ms)": "-",
     "Recall@10": ((recallSum / queries.length) * 100).toFixed(1) + "%",
   };
