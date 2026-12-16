@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Minimal browser usage. Serve the repo root (e.g. `python3 -m http.server`) after `cd js && npm run build`,
+     then open http://localhost:8000/examples/browser/. In your app, import from "rustyrag-wasm" instead. -->
+<meta charset="utf-8" />
+<title>RustyRag: browser example</title>
+<pre id="out">loading…</pre>
+<script type="module">
+  import { init, RustyRag } from "../../js/dist/browser.js";
+
+  const out = document.getElementById("out");
+  const log = (s) => (out.textContent += "\n" + s);
+  out.textContent = "";
+
+  await init(); // fetches + compiles rusty_rag_bg.wasm once
+
+  // Stand-in for real embeddings: 10k random 384-D vectors.
+  const N = 10_000, DIMS = 384;
+  const vectors = new Float32Array(N * DIMS).map(() => Math.random() - 0.5);
+  const ids = Uint32Array.from({ length: N }, (_, i) => i);
+
+  let t = performance.now();
+  const index = RustyRag.build(ids, vectors, { dims: DIMS, mode: "bq+sq8" });
+  log(`built ${index.size} vectors in ${(performance.now() - t).toFixed(0)} ms, ` +
+      `${(index.memoryBytes / 1048576).toFixed(2)} MiB (raw f32: ${(N * DIMS * 4 / 1048576).toFixed(1)} MiB)`);
+
+  const query = vectors.subarray(42 * DIMS, 43 * DIMS);
+  t = performance.now();
+  const hits = index.search(query, { k: 5 });
+  log(`search: ${(performance.now() - t).toFixed(2)} ms`);
+  log(`top-5: ${hits.map((h) => `${h.id} (${h.score.toFixed(3)})`).join(", ")}`);
+
+  const bytes = index.toBytes();
+  const restored = RustyRag.fromBytes(bytes);
+  log(`snapshot: ${(bytes.length / 1048576).toFixed(2)} MiB; reload top-1 = ${restored.search(query, { k: 1 })[0].id}`);
+  log(hits[0].id === 42 ? "OK" : "UNEXPECTED");
+</script>
