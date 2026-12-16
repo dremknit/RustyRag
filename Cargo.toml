@@ -1,7 +1,17 @@
 [package]
 name = "rusty-rag"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
+authors = ["Subhajit Gorai <dreamy.star.368@gmail.com>"]
+description = "Tiny (32 KB) WebAssembly vector search for client-side RAG: sub-millisecond queries at ~99% recall, 3.5-56x smaller indexes than f32, zero dependencies."
+license = "MIT"
+repository = "https://github.com/dremknit/RustyRag"
+readme = "README.md"
+keywords = ["vector-search", "wasm", "simd", "embeddings", "rag"]
+categories = ["wasm", "algorithms", "data-structures"]
+# Distributed on npm as `rustyrag-wasm`; remove to publish the crate itself.
+publish = false
+include = ["/src/**", "/tests/**", "/Cargo.toml", "/README.md", "/LICENSE"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]
